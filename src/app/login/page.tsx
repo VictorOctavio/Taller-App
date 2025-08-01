@@ -1,14 +1,20 @@
-import React from "react";
-import NonLayout from "@/layout/NonLayout";
+'use client'
+
+import NonLayout from "@/layouts/NonLayout";
 import Image from "next/image";
 
 import authlogin from "@/assets/images/authentication/img-auth-login.png";
 import logodark from "@/assets/images/logo-dark.svg";
 
 import Link from "next/link";
-import { Card, Row , CardBody } from "react-bootstrap";
+import { Card, Row, CardBody } from "react-bootstrap";
+import { useState } from "react";
 
 export default function LoginPage(){
+    const [username, setUsername] = useState({
+        email: "",
+        password: ""
+    });
     return (
        <NonLayout>
             <div className="auth-main v1">

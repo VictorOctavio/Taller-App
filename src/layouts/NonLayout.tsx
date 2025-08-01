@@ -8,9 +8,7 @@ interface NonLayoutProps  {
 const NonLayout = ({children} : NonLayoutProps) => {
     return (
         <React.Fragment>
-            <div className="container">
             {children}
-            </div>
         </React.Fragment>
     );
 }
