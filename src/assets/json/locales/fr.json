@@ -251,8 +251,24 @@
   "Search": "Cauta",
   "Search Page": "Pagina de cautare",
   "Contact Search": "Cautare contact",
-  "Site Settings": "Site Settings",
-  "UI Components": "UI Components",
-  "Components": "Components"
+  "Site Settings": "Paramètres du site",
+  "UI Components": "Composants UI",
+  "Components": "Composants",
+  "Settings": "Paramètres",
+  "Notifications": "Notifications",
+  "Plans": "Plans",
+  "Pages": "Pages",
+  "Forgot Password": "Mot de passe oublié",
+  "Forget password": "Oublier le mot de passe",
+  "Reset password": "Réinitialiser le mot de passe",
+  "Under Construction": "En construction",
+  "Coming soon": "Bientôt disponible",
+  "Forms Plugins": "Plugins de formulaires",
+  "Google reCaptcha": "Google reCaptcha",
+  "Input Masks": "Masques de saisie",
+  "Clipboard": "Presse-papiers",
+  "Multicolumn": "Multi-colonnes",
+  "Actionbars": "Barres d'action",
+  "Table": "Tableau"
 }
 

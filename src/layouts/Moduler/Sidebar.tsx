@@ -63,7 +63,7 @@ const Sidebar = () => {
                 <>
                   <li className={`pc-item ${isMenuActive(item) ? "active" : ""}`}>
                     <Link
-                      href={item.link && item.link}
+                      href={item.link || "#"}
                       data-page="index"
                       className="pc-link"
                     >

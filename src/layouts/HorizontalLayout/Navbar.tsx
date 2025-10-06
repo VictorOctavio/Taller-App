@@ -43,7 +43,7 @@ const Navbar = () => {
                 {renderSubMenu(subItem.submenu)}
               </>
             ) : (
-              <Link href={subItem.link} className="pc-link">
+              <Link href={subItem.link || "#"} className="pc-link">
                 {subItem.icon && (
                   <span className="pc-micon">
                     <i className={subItem.icon}></i>

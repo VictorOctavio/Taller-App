@@ -1,6 +1,7 @@
 import "../assets/scss/custom.scss";
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+import AppProvider from '../providers/AppProvider'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -16,7 +17,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body data-pc-preset="preset-1" data-pc-sidebar-theme="light" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="light">{children}</body>
+      <body data-pc-preset="preset-1" data-pc-sidebar-theme="light" data-pc-sidebar-caption="true" data-pc-direction="ltr" data-pc-theme="light">
+        <AppProvider>
+          {children}
+        </AppProvider>
+      </body>
     </html>
   )
 }

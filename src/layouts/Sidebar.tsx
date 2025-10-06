@@ -1,16 +1,17 @@
+"use client"
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import FeatherIcon from "feather-icons-react";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { menuItems } from "./MenuData";
 import { useTranslation } from "react-i18next";
-import { LAYOUT_LANGUAGES } from "@common/layoutConfig";
+import { LAYOUT_LANGUAGES } from "@/Common/layoutConfig";
 import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch } from "src/toolkit";
-import { chanageLanguage } from "src/toolkit/themeLayouts/thunk";
+import { AppDispatch } from "@/toolkit";
+import { chanageLanguage } from "@/toolkit/themeLayouts/thunk";
 
 const Sidebar = () => {
-  const router = useRouter();
+  const pathname = usePathname();
   const { t, i18n } = useTranslation();
   const { layoutLanguages } = useSelector((state: any) => state.Theme);
   const [openMenu, setOpenMenu] = useState<any>({});
@@ -35,7 +36,7 @@ const Sidebar = () => {
 
     const checkSubmenu = (submenu: any) => {
       if (!submenu) return false;
-      return submenu.some((subItem: any) => router.pathname.startsWith(subItem.link));
+      return submenu.some((subItem: any) => subItem.link && pathname.startsWith(subItem.link));
     };
 
     menuItems.forEach((menuItem: any) => {
@@ -47,12 +48,12 @@ const Sidebar = () => {
           }
         });
       } else {
-        initialOpenMenu[menuItem.id] = router.pathname === menuItem.link;
+        initialOpenMenu[menuItem.id] = menuItem.link && pathname === menuItem.link;
       }
     });
 
     setOpenMenu(initialOpenMenu);
-  }, [router.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     // Save openMenu state to local storage
@@ -60,7 +61,7 @@ const Sidebar = () => {
   }, [openMenu]);
 
   const isMenuActive = (menuItem: any) => {
-    return router.pathname === menuItem.link;
+    return menuItem.link && pathname === menuItem.link;
   };
 
   return (
@@ -74,7 +75,7 @@ const Sidebar = () => {
                 <>
                   <li className={`pc-item ${isMenuActive(item) ? "active" : ""}`}>
                     <Link
-                      href={item.link && item.link}
+                      href={item.link || "#"}
                       data-page="index"
                       className="pc-link"
                     >
@@ -158,7 +159,7 @@ const Sidebar = () => {
                               }}>
                               {(subItem.submenu || []).map((childItem: any, key: any) => (
                                 <li className="pc-item" key={key}>
-                                  <Link className="pc-link" target="_blank" href="/pages/login-v1">
+                                  <Link className="pc-link" href={childItem.link || "#"}>
                                     {/* {childItem.label} */}
                                     {t(childItem.label)}
                                   </Link></li>
